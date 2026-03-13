@@ -1,0 +1,26 @@
+{
+  "name": "bankr-agent",
+  "version": "1.0.0",
+  "description": "Self-sustaining autonomous agent powered by Bankr LLM Gateway — protocol fees fund onchain intelligence",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "bankr",
+    "llm-gateway",
+    "onchain-agent",
+    "base",
+    "ai",
+    "autonomous"
+  ],
+  "license": "MIT"
+}

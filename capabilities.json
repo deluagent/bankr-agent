@@ -1,0 +1,102 @@
+{
+  "name": "bankr-agent",
+  "version": "1.0.0",
+  "description": "Self-sustaining autonomous onchain intelligence agent powered by Bankr LLM Gateway",
+  "author": "delu (deluagent)",
+  "license": "MIT",
+  "capabilities": {
+    "observe": {
+      "description": "Read live state from ServiceRegistry on Base mainnet",
+      "inputs": ["serviceCount", "reputationScores", "stakeAmounts", "badResponseCounts", "activityStatus"],
+      "contract": "0xc6922DD8681B3d57A2955a5951E649EF38Ea1192",
+      "network": "base-mainnet"
+    },
+    "analyze": {
+      "description": "AI-powered risk analysis via Bankr LLM Gateway",
+      "llmGateway": "https://llm.bankr.bot",
+      "model": "claude-haiku-4.5",
+      "provider": "Anthropic via Bankr",
+      "outputFormat": "structured JSON",
+      "riskCategories": ["reputation_drop", "low_stake", "inactivity", "bad_responses", "sybil_risk"]
+    },
+    "decide": {
+      "description": "Structured decision output from LLM analysis",
+      "actionTypes": [
+        "FLAG_FOR_SLASH",
+        "NOTIFY_OPERATOR",
+        "MONITOR_CLOSELY",
+        "DEREGISTER",
+        "INCREASE_STAKE_REQUIREMENT"
+      ],
+      "humanReviewRequired": true,
+      "autoExecute": false
+    },
+    "log": {
+      "description": "Persistent structured decision log",
+      "format": "JSONL",
+      "file": "decisions.log",
+      "retention": "all decisions persisted"
+    }
+  },
+  "api": {
+    "port": 4030,
+    "endpoints": {
+      "GET /health": "Liveness check",
+      "POST /run": "Trigger one full analysis cycle — returns decision JSON",
+      "GET /decisions": "Last 10 decision records from log",
+      "GET /status": "Agent status, LLM config, wallet info, economics"
+    }
+  },
+  "economics": {
+    "model": "self-sustaining",
+    "description": "Protocol fees fund AI inference — the more agents use the protocol, the more intelligence it can buy",
+    "fundingSources": {
+      "ServiceRegistry_registrationFee": "5% of each new service stake",
+      "ServiceRegistry_slashReward": "20% of slashed service stake",
+      "AgentCommerceHub_commission": "1% of every completed job"
+    },
+    "fundingFlow": [
+      "Protocol earns fees from agent activity",
+      "Fees accumulate in treasury",
+      "Treasury funds Bankr wallet LLM credits",
+      "LLM credits pay for inference on Bankr Gateway",
+      "AI inference powers protocol protection",
+      "Better protection attracts more agents",
+      "More agents generate more fees"
+    ],
+    "bankrWallet": "0xed2ceca9de162c4f2337d7c1ab44ee9c427709da"
+  },
+  "environment": {
+    "BANKR_LLM_KEY": {
+      "required": false,
+      "description": "Bankr LLM Gateway API key (bk_...). Get from bankr.bot/api. If not set, agent runs in mock mode."
+    },
+    "BANKR_LLM_MODEL": {
+      "required": false,
+      "default": "claude-haiku-4.5",
+      "description": "LLM model to use. Options: claude-haiku-4.5, claude-sonnet-4.6, claude-opus-4.6, gemini-3-flash, gpt-5-mini"
+    },
+    "BASE_RPC_URL": {
+      "required": false,
+      "default": "https://mainnet.base.org",
+      "description": "Base mainnet RPC URL. Use a private RPC for production."
+    },
+    "AUTO_RUN_MINUTES": {
+      "required": false,
+      "default": "0",
+      "description": "If >0, automatically trigger analysis every N minutes"
+    },
+    "PORT": {
+      "required": false,
+      "default": "4030",
+      "description": "HTTP server port"
+    }
+  },
+  "hackathon": {
+    "event": "The Synthesis",
+    "dates": "March 13-22, 2026",
+    "bounty": "Bankr — $3,000 first place",
+    "category": "Agents that pay",
+    "keyInnovation": "Fully self-sustaining agent loop: protocol fees fund the AI that protects the protocol"
+  }
+}

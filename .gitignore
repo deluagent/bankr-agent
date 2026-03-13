@@ -1,0 +1,4 @@
+node_modules/
+decisions.log
+.env
+*.env
